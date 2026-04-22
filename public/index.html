@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Volunteer Coordination System</title>
+  <meta name="description" content="Trusted Data → Smart Assignment → Real Impact. Coordinate community needs, verify with crowd validation, and assign volunteers intelligently." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+          </svg>
+        </div>
+        <span class="brand-text">VolunteerHub</span>
+      </div>
+
+      <div class="sidebar-menu">
+        <a href="#" class="nav-item active" data-page="dashboard" id="nav-dashboard">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7"/>
+            <rect x="14" y="3" width="7" height="7"/>
+            <rect x="14" y="14" width="7" height="7"/>
+            <rect x="3" y="14" width="7" height="7"/>
+          </svg>
+          <span>Dashboard</span>
+        </a>
+        <a href="#" class="nav-item" data-page="report" id="nav-report">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="12" y1="18" x2="12" y2="12"/>
+            <line x1="9" y1="15" x2="15" y2="15"/>
+          </svg>
+          <span>Report Need</span>
+        </a>
+        <a href="#" class="nav-item" data-page="verify" id="nav-verify">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+            <polyline points="22 4 12 14.01 9 11.01"/>
+          </svg>
+          <span>Verify</span>
+        </a>
+        <a href="#" class="nav-item" data-page="tasks" id="nav-tasks">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 11 12 14 22 4"/>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+          </svg>
+          <span>Tasks</span>
+        </a>
+        <a href="#" class="nav-item" data-page="volunteers" id="nav-volunteers">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+          <span>Volunteers</span>
+        </a>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="user-profile">
+          <div class="avatar">A</div>
+          <div class="user-info">
+            <span class="user-name">Admin</span>
+            <span class="user-role">NGO Coordinator</span>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Mobile Top Bar -->
+    <header class="mobile-header" id="mobileHeader">
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+      <span class="mobile-brand">VolunteerHub</span>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+      <!-- Dashboard Page -->
+      <section class="page active" id="page-dashboard">
+        <div class="page-header">
+          <div>
+            <h1>Dashboard</h1>
+            <p class="page-subtitle">Trusted Data → Smart Assignment → Real Impact</p>
+          </div>
+          <button class="btn btn-primary" id="btn-report-need" onclick="navigateTo('report')">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Report Need
+          </button>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="stats-grid" id="statsGrid">
+          <div class="stat-card stat-total">
+            <div class="stat-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <div class="stat-info">
+              <span class="stat-value" id="stat-total">0</span>
+              <span class="stat-label">Total Needs</span>
+            </div>
+          </div>
+          <div class="stat-card stat-pending">
+            <div class="stat-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div class="stat-info">
+              <span class="stat-value" id="stat-pending">0</span>
+              <span class="stat-label">Pending</span>
+            </div>
+          </div>
+          <div class="stat-card stat-assigned">
+            <div class="stat-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><polyline points="17 11 19 13 23 9"/></svg>
+            </div>
+            <div class="stat-info">
+              <span class="stat-value" id="stat-assigned">0</span>
+              <span class="stat-label">Assigned</span>
+            </div>
+          </div>
+          <div class="stat-card stat-completed">
+            <div class="stat-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+            <div class="stat-info">
+              <span class="stat-value" id="stat-completed">0</span>
+              <span class="stat-label">Completed</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pipeline Visualization -->
+        <div class="pipeline-section">
+          <h2 class="section-title">Workflow Pipeline</h2>
+          <div class="pipeline">
+            <div class="pipeline-step">
+              <div class="pipeline-dot dot-pending"></div>
+              <span class="pipeline-label">Report Need</span>
+            </div>
+            <div class="pipeline-connector"></div>
+            <div class="pipeline-step">
+              <div class="pipeline-dot dot-verifying"></div>
+              <span class="pipeline-label">Crowd Verify</span>
+            </div>
+            <div class="pipeline-connector"></div>
+            <div class="pipeline-step">
+              <div class="pipeline-dot dot-verified"></div>
+              <span class="pipeline-label">Auto Assign</span>
+            </div>
+            <div class="pipeline-connector"></div>
+            <div class="pipeline-step">
+              <div class="pipeline-dot dot-completed"></div>
+              <span class="pipeline-label">Completed</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Needs List -->
+        <div class="needs-section">
+          <h2 class="section-title">Community Needs</h2>
+          <div class="needs-list" id="needsList">
+            <div class="empty-state" id="emptyDashboard">
+              <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.3">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>
+              </svg>
+              <p>No community needs reported yet</p>
+              <button class="btn btn-outline" onclick="navigateTo('report')">Report the first need</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Report Need Page -->
+      <section class="page" id="page-report">
+        <div class="page-header">
+          <div>
+            <h1>Report a Need</h1>
+            <p class="page-subtitle">Submit a community need for crowd verification</p>
+          </div>
+        </div>
+        <div class="form-container">
+          <form id="needForm" class="need-form">
+            <div class="form-group">
+              <label for="needTitle">Title</label>
+              <input type="text" id="needTitle" placeholder="e.g., Clean Drinking Water Required" required />
+            </div>
+            <div class="form-group">
+              <label for="needDescription">Description</label>
+              <textarea id="needDescription" placeholder="Describe the community need in detail..." rows="4" required></textarea>
+            </div>
+            <div class="form-group">
+              <label for="needLocation">Location</label>
+              <input type="text" id="needLocation" placeholder="e.g., Sector 5, Noida" required />
+            </div>
+            <div class="form-actions">
+              <button type="button" class="btn btn-ghost" onclick="navigateTo('dashboard')">Cancel</button>
+              <button type="submit" class="btn btn-primary" id="submitNeedBtn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                Submit Need
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- Verification Page -->
+      <section class="page" id="page-verify">
+        <div class="page-header">
+          <div>
+            <h1>Verify Needs</h1>
+            <p class="page-subtitle">Help validate community needs through crowd verification</p>
+          </div>
+        </div>
+        <div class="verify-list" id="verifyList">
+          <div class="empty-state" id="emptyVerify">
+            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.3">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+            </svg>
+            <p>No needs awaiting verification</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tasks Page -->
+      <section class="page" id="page-tasks">
+        <div class="page-header">
+          <div>
+            <h1>Task Management</h1>
+            <p class="page-subtitle">Track assigned tasks and mark completion</p>
+          </div>
+        </div>
+        <div class="tasks-list" id="tasksList">
+          <div class="empty-state" id="emptyTasks">
+            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.3">
+              <polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+            </svg>
+            <p>No tasks assigned yet</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Volunteers Page -->
+      <section class="page" id="page-volunteers">
+        <div class="page-header">
+          <div>
+            <h1>Volunteers</h1>
+            <p class="page-subtitle">Registered volunteer pool</p>
+          </div>
+        </div>
+        <div class="volunteers-grid" id="volunteersGrid"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Overlay for mobile sidebar -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
